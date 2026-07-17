@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Minh Thư Portfolio</title>
+    
+    <!-- Google Fonts: Baloo 2 (Headers) & Quicksand (Body) - Hỗ trợ Tiếng Việt 100% -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-pink: #c88296;
+            --accent-cream: #fcf7e8;
+            --pastel-pink-soft: #deb3be;
+            --pastel-pink-dark: #b16c80;
+            --dark-text: #4a3238;
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(200, 130, 150, 0.35);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--dark-text);
+            background-image: url('back.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5, .brand {
+            font-family: 'Baloo 2', cursive;
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--accent-cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+            border: 2px solid var(--accent-cream);
+        }
+
+        /* Floating Stars Background Particles */
+        #star-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-star {
+            position: absolute;
+            color: var(--accent-cream);
+            opacity: 0;
+            animation: sparkle 5s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+
+        /* Global Container styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 15px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 8px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(138, 73, 91, 0.15);
+        }
+
+        .brand {
+            font-size: 26px;
+            color: var(--primary-pink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+        .brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary-pink);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-pink);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Custom CTA Button */
+        .btn-cta {
+            background: linear-gradient(135deg, var(--primary-pink), var(--pastel-pink-dark));
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(200, 130, 150, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease !important;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(200, 130, 150, 0.6);
+            background: linear-gradient(135deg, var(--pastel-pink-dark), var(--primary-pink));
+        }
+
+        .btn-cta::after {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Enlarged Dreamy Animated Avatar Frame (340px) */
+        .avatar-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+            background: linear-gradient(45deg, var(--pastel-pink-soft), var(--accent-cream));
+            padding: 10px;
+            animation: morph-avatar 8s infinite ease-in-out;
+            box-shadow: 0 15px 45px rgba(138, 73, 91, 0.3);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            border: 6px solid #fff;
+        }
+
+        .avatar-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 25px;
+            background: var(--accent-cream);
+            color: var(--primary-pink);
+            border: 2px solid var(--primary-pink);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: gentle-bounce 3s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @keyframes morph-avatar {
+            0% { border-radius: 42% 58% 62% 38% / 48% 42% 58% 52%; }
+            50% { border-radius: 58% 42% 48% 62% / 42% 58% 42% 58%; }
+            100% { border-radius: 42% 58% 62% 38% / 48% 42% 58% 52%; }
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-right-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--glass-border);
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(138, 73, 91, 0.1);
+        }
+
+        .hero-title {
+            font-size: 42px;
+            color: var(--pastel-pink-dark);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 21px;
+            color: var(--primary-pink);
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed var(--pastel-pink-soft);
+            padding-bottom: 15px;
+        }
+
+        .student-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 25px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .meta-item i {
+            color: var(--primary-pink);
+            font-size: 18px;
+            width: 25px;
+        }
+
+        /* Portfolio Goals Box */
+        .portfolio-goals {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background: rgba(252, 247, 232, 0.7);
+            border-left: 4px solid var(--primary-pink);
+            border-radius: 8px;
+        }
+
+        .portfolio-goals h4 {
+            color: var(--pastel-pink-dark);
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-goals p {
+            font-size: 14.5px;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* Section Global Layout */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--pastel-pink-dark);
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✨';
+            display: block;
+            font-size: 20px;
+            margin-top: 5px;
+        }
+
+        .section-desc {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* Assignments Section */
+        .assignments {
+            padding: 80px 0;
+        }
+
+        /* Drive Button Block before assignments */
+        .drive-action-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .btn-drive-big {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 3px solid var(--pastel-pink-soft);
+            color: var(--pastel-pink-dark);
+            font-family: 'Baloo 2', cursive;
+            font-size: 21px;
+            font-weight: bold;
+            padding: 15px 35px;
+            border-radius: 40px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(138, 73, 91, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-drive-big i {
+            color: #25a162;
+            font-size: 26px;
+            animation: rotation 5s infinite linear;
+        }
+
+        @keyframes rotation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-drive-big:hover {
+            transform: translateY(-5px) scale(1.04);
+            border-color: var(--primary-pink);
+            box-shadow: 0 15px 30px rgba(138, 73, 91, 0.2);
+            background: var(--accent-cream);
+        }
+
+        /* Assignment Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .card-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(138, 73, 91, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--pastel-pink-soft), var(--primary-pink));
+        }
+
+        .card-glass:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(138, 73, 91, 0.18);
+            border-color: var(--primary-pink);
+        }
+
+        .card-num {
+            font-family: 'Baloo 2', cursive;
+            font-size: 15px;
+            color: var(--primary-pink);
+            background: var(--accent-cream);
+            padding: 4px 14px;
+            border-radius: 20px;
+            width: fit-content;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 22px;
+            color: var(--pastel-pink-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            border-top: 1px dashed var(--pastel-pink-soft);
+            padding-top: 15px;
+        }
+
+        .card-tag {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--pastel-pink-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-more {
+            background: none;
+            border: none;
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-family: 'Baloo 2', cursive;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .card-glass:hover .btn-more {
+            color: var(--pastel-pink-dark);
+            transform: translateX(5px);
+        }
+
+        /* Reflection Section */
+        .reflection {
+            padding: 80px 0;
+        }
+
+        .reflection-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(138, 73, 91, 0.1);
+        }
+
+        /* 3 Columns Reflection Grid */
+        .reflection-block-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .reflect-box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .reflect-box:hover {
+            transform: translateY(-5px);
+            background: var(--accent-cream);
+        }
+
+        .reflect-box h3 {
+            font-size: 20px;
+            color: var(--pastel-pink-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reflect-box h3 i {
+            color: var(--primary-pink);
+        }
+
+        .reflect-box p {
+            font-size: 14.5px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Modern Detailed Interactive Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(138, 73, 91, 0.45);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fff;
+            border: 3px solid var(--primary-pink);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 950px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(138, 73, 91, 0.25);
+            animation: modal-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modal-pop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            background: var(--accent-cream);
+            padding: 20px 30px;
+            border-bottom: 2px dashed var(--pastel-pink-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--pastel-pink-dark);
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 32px;
+            color: var(--pastel-pink-dark);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-close:hover {
+            transform: scale(1.2) rotate(90deg);
+            color: var(--primary-pink);
+        }
+
+        /* Tabs inside modal */
+        .modal-tabs {
+            display: flex;
+            background: #f7f3e8;
+            border-bottom: 2px solid var(--pastel-pink-soft);
+        }
+
+        .modal-tab-btn {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background: none;
+            font-family: 'Baloo 2', cursive;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--pastel-pink-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .modal-tab-btn.active {
+            background: #fff;
+            color: var(--primary-pink);
+            border-bottom: 3px solid var(--primary-pink);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Style elements inside Interactive Tab */
+        .sandbox-panel {
+            background: #fff;
+            border: 1.5px solid var(--pastel-pink-soft);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+            min-height: 350px;
+        }
+
+        /* Simulators styled specifically */
+        /* Explorer Step Panel (Task 1) */
+        .explorer-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .exp-btn {
+            background: var(--accent-cream);
+            border: 1.5px solid var(--pastel-pink-soft);
+            border-radius: 10px;
+            padding: 8px 5px;
+            font-size: 12.5px;
+            font-weight: bold;
+            color: var(--pastel-pink-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .exp-btn:hover, .exp-btn.active {
+            background: var(--primary-pink);
+            color: #fff;
+            border-color: var(--primary-pink);
+        }
+
+        .explorer-frame {
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+        }
+
+        .exp-header {
+            background: #f3f3f3;
+            padding: 8px 15px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            align-items: center;
+        }
+
+        .exp-sidebar {
+            background: #fcfcfc;
+            border-right: 1px solid #e5e5e5;
+            padding: 15px;
+            width: 200px;
+        }
+
+        .exp-content {
+            display: flex;
+            min-height: 220px;
+        }
+
+        .exp-main {
+            flex: 1;
+            padding: 15px;
+            background: #fff;
+        }
+
+        .folder-tree {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .folder-tree li {
+            margin-bottom: 8px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .folder-tree i {
+            color: #f1c40f;
+        }
+
+        .file-icon {
+            color: #3498db !important;
+        }
+
+        /* Database academic cards (Task 2) */
+        .db-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .db-search {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1.5px solid var(--pastel-pink-soft);
+            border-radius: 20px;
+            font-family: inherit;
+        }
+
+        .article-card {
+            background: #fff;
+            border: 1.5px solid #eaeaea;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            border-color: var(--primary-pink);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+
+        .article-title {
+            font-weight: bold;
+            color: var(--pastel-pink-dark);
+            font-size: 15px;
+        }
+
+        .article-rating {
+            background: var(--accent-cream);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+
+        /* Prompt Simulator Interface (Task 3) */
+        .prompt-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            background: #eee;
+            padding: 5px;
+            border-radius: 25px;
+        }
+
+        .prompt-tab {
+            flex: 1;
+            border: none;
+            background: none;
+            padding: 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #666;
+        }
+
+        .prompt-tab.active {
+            background: #fff;
+            color: var(--primary-pink);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .chat-container {
+            border: 1.5px solid #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        .chat-bubble {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .chat-bubble.user {
+            background: #f0f0f0;
+            border-left: 4px solid #888;
+        }
+
+        .chat-bubble.ai {
+            background: #eef7ff;
+            border-left: 4px solid var(--primary-pink);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 2px solid var(--glass-border);
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-family: 'Baloo 2', cursive;
+            font-size: 28px;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-quote {
+            font-size: 15px;
+            font-style: italic;
+            color: var(--pastel-pink-dark);
+            margin-bottom: 25px;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent-cream);
+            color: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1.5px solid var(--pastel-pink-soft);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-pink);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(200, 130, 150, 0.3);
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: var(--pastel-pink-dark);
+            border-top: 1px dashed var(--pastel-pink-soft);
+            padding-top: 20px;
+            display: inline-block;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-left {
+                order: 1;
+            }
+            .hero-right-glass {
+                order: 2;
+            }
+            .reflection-block-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 32px;
+            }
+            .student-meta {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .modal-content {
+                width: 95%;
+                height: 90vh;
+            }
+            .explorer-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Star Backdrop -->
+    <div id="star-container"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container">
+            <nav class="nav-glass">
+                <a href="#" class="brand">
+                    <span>🌸 Minh Thư's Space</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">Về Tớ</a></li>
+                    <li><a href="#projects">Bộ Sưu Tập</a></li>
+                    <li><a href="#reflection">Tổng Kết</a></li>
+                    <li>
+                        <a href="https://drive.google.com/drive/folders/1NIkO4_xjM2oP2TxrXdZfNecZXpioaf_K?usp=drive_link" target="_blank" class="btn-cta">
+                            <i class="fab fa-google-drive"></i> Xem bài tập trên GG Drive
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section / About -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <!-- Hero Left: Large Pulsing Avatar -->
+                <div class="hero-left">
+                    <div class="avatar-wrapper">
+                        <img src="Hình 1.jpg" alt="Nguyễn Minh Thư Avatar" class="avatar-img">
+                        <div class="avatar-badge">
+                            <span>✨ ULIS-er</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Info Glass Card & Portfolio Goals -->
+                <div class="hero-right-glass">
+                    <h1 class="hero-title">Chào cậu, tớ là Minh Thư! 🥰</h1>
+                    <p class="hero-subtitle">Hành trình khám phá không gian số của một cô sinh viên Ngoại ngữ</p>
+                    
+                    <div class="student-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <span><strong>MSSV:</strong> 25041106</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-book-open"></i>
+                            <span><strong>Chuyên ngành:</strong> Ngôn ngữ và Văn hóa Anh</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-university"></i>
+                            <span>Trường Đại học Ngoại ngữ - ĐHQGHN</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>Công nghệ số & Trí tuệ nhân tạo</span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Goals Box -->
+                    <div class="portfolio-goals">
+                        <h4>🎯 Mục tiêu Portfolio</h4>
+                        <p>
+                            Chiếc Digital Portfolio này được sinh ra nhằm tổng hợp, hệ thống hóa các kiến thức tớ đã học được từ môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo". Đồng thời, đây là một minh chứng thực tế thể hiện năng lực tự học, làm chủ công nghệ, và kỹ năng phối hợp AI hiệu quả phục vụ cho công việc và học tập trong tương lai.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Assignments Section -->
+    <section class="assignments" id="projects">
+        <div class="container">
+            <h2 class="section-title">Hành Trình Chinh Phục Thử Thách</h2>
+            <p class="section-desc">Mỗi bài thực hành dưới đây đều được tích hợp một "Không gian giả lập tương tác độc đáo" để cậu dễ dàng trải nghiệm thành quả của tớ một cách sinh động nhất!</p>
+            
+            <!-- Before Assignments: CTA link to Google Drive -->
+            <div class="drive-action-container">
+                <a href="https://drive.google.com/drive/folders/1NIkO4_xjM2oP2TxrXdZfNecZXpioaf_K?usp=drive_link" target="_blank" class="btn-drive-big">
+                    <i class="fab fa-google-drive"></i>
+                    <span>Xem Toàn Bộ Báo Cáo Trên Google Drive ✨</span>
+                </a>
+            </div>
+
+            <!-- Grid of 6 Assignments -->
+            <div class="cards-grid">
+                
+                <!-- Assignment 1 -->
+                <div class="card-glass" onclick="openModal(1)">
+                    <div>
+                        <div class="card-num">Bài Tập 1</div>
+                        <h3 class="card-title">Quản Lý Tệp Tin & Thư Mục</h3>
+                        <p class="card-desc">Thực hành thành thạo tất cả thao tác căn bản để quy hoạch "lãnh thổ số" cá nhân. Cùng xem giả lập quy trình 12 bước siêu ngăn nắp nhé!</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-folder-open"></i> File Explorer</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Assignment 2 -->
+                <div class="card-glass" onclick="openModal(2)">
+                    <div>
+                        <div class="card-num">Bài Tập 2</div>
+                        <h3 class="card-title">Tìm Kiếm & Đánh Giá Học Thuật</h3>
+                        <p class="card-desc">Cách tớ tìm kiếm, phân loại và chấm điểm mức độ tin cậy của 10 tài liệu nghiên cứu uy tín hàng đầu về chủ đề động lực học ngôn ngữ.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-search"></i> Academic Search</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Assignment 3 -->
+                <div class="card-glass" onclick="openModal(3)">
+                    <div>
+                        <div class="card-num">Bài Tập 3</div>
+                        <h3 class="card-title">Nghệ Thuật Viết Prompt Hiệu Quả</h3>
+                        <p class="card-desc">Huấn luyện ChatGPT theo 3 mức độ (Cơ bản tới Nâng cao) để giải quyết gọn gàng các bài toán Triết học, Blockchain, và Phép biện chứng.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-terminal"></i> Prompt Engineering</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Assignment 4 -->
+                <div class="card-glass" onclick="openModal(4)">
+                    <div>
+                        <div class="card-num">Bài Tập 4</div>
+                        <h3 class="card-title">Không Gian Hợp Tác Trực Tuyến</h3>
+                        <p class="card-desc">Sự phối hợp khoa học giữa Trello, Google Docs, Drive và Discord trong dự án nhóm. Không còn cảnh phân việc hời hợt hay trễ hạn!</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-users"></i> Collaboration Tools</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Assignment 5 -->
+                <div class="card-glass" onclick="openModal(5)">
+                    <div>
+                        <div class="card-num">Bài Tập 5</div>
+                        <h3 class="card-title">Sáng Tạo Cùng AI Tạo Sinh</h3>
+                        <p class="card-desc">Studio phối hợp nhịp nhàng giữa ChatGPT, DALL-E và Canva để kiến tạo sản phẩm Infographic độc đáo với tỉ lệ đóng góp rõ ràng giữa Người & AI.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-paint-brush"></i> Generative AI</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Assignment 6 -->
+                <div class="card-glass" onclick="openModal(6)">
+                    <div>
+                        <div class="card-num">Bài Tập 6</div>
+                        <h3 class="card-title">Sử Dụng AI Có Trách Nhiệm</h3>
+                        <p class="card-desc">Nghiên cứu so sánh chính sách học thuật giữa ULIS, Harvard, Oxford. Tự xây dựng bộ 7 quy tắc vàng và liên hệ các vấn đề đạo đức số.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-tag"><i class="fas fa-balance-scale"></i> Academic Integrity</span>
+                        <button class="btn-more">Chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reflection Section -->
+    <section class="reflection" id="reflection">
+        <div class="container">
+            <div class="reflection-card">
+                <h2 class="section-title">Tổng Kết Toàn Diện Sau Kì Học</h2>
+                <p class="section-desc">Môn học đã khép lại nhưng tư duy mở rộng và những giá trị học được sẽ luôn đồng hành cùng tớ trên mọi chặng đường.</p>
+                
+                <div class="reflection-block-grid">
+                    
+                    <!-- Advantages -->
+                    <div class="reflect-box">
+                        <h3><i class="fas fa-smile"></i> Thuận Lợi</h3>
+                        <p>
+                            Bản thân tớ có tinh thần tự học tốt, ham tìm tòi và may mắn có tư duy logic khá nhạy bén. Nhờ các công cụ AI hiện đại và bài giảng trực quan của thầy cô, tớ nhanh chóng định hình được cách thức giao tiếp hiệu quả với công nghệ. Việc được thực hành dự án thực tế ngay trong kì học giúp tớ ghi nhớ kiến thức sâu sắc hơn nhiều so với việc chỉ học lý thuyết đơn thuần.
+                        </p>
+                    </div>
+
+                    <!-- Challenges -->
+                    <div class="reflect-box">
+                        <h3><i class="fas fa-cloud-sun"></i> Khó Khăn</h3>
+                        <p>
+                            Là một sinh viên khối ngành Ngoại ngữ, những thuật ngữ kỹ thuật ban đầu như Blockchain, thuật toán, hay Prompt Engineering thực sự là rào cản lớn khiến tớ hoang mang. Ngoài ra, việc phối hợp nhóm trực tuyến và làm sao để sử dụng AI một cách sáng tạo nhưng không bị phụ thuộc, không vi phạm đạo đức học thuật cũng đòi hỏi tớ phải cân nhắc, rà soát cực kỳ cẩn thận.
+                        </p>
+                    </div>
+
+                    <!-- Lessons Learned -->
+                    <div class="reflect-box">
+                        <h3><i class="fas fa-lightbulb"></i> Bài Học Kinh Nghiệm</h3>
+                        <p>
+                            Tớ nhận ra AI chỉ thực sự thông minh khi chúng ta biết cách đặt câu hỏi đúng cách. Sự bổ trợ đắc lực từ công nghệ không thể thay thế hoàn toàn được tư duy phản biện, khả năng thẩm định thông tin và dấu ấn sáng tạo cá nhân của con người. Để phát triển lâu dài, tớ cần duy trì việc học hỏi liên tục và luôn giữ vững tính liêm chính học thuật trong mọi sản phẩm của mình.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">🌸 Minh Thư's space</div>
+            <p class="footer-quote">"Languages set your limits; technology expands your horizons."</p>
+            <div class="footer-socials">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://drive.google.com/drive/folders/1NIkO4_xjM2oP2TxrXdZfNecZXpioaf_K?usp=drive_link" target="_blank" class="social-icon"><i class="fab fa-google-drive"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Nguyễn Minh Thư - MSSV: 25041106<br>
+                Môn học Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo - ULIS VNU
+            </div>
+        </div>
+    </footer>
+
+    <!-- Comprehensive Interactive Modal Container -->
+    <div id="project-modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <div id="modal-project-num" class="modal-title-num">BÀI TẬP 1</div>
+                    <h3 id="modal-project-title" class="modal-title">Tiêu đề bài tập</h3>
+                </div>
+                <button class="btn-close" onclick="closeModal(null)">&times;</button>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="modal-tabs">
+                <button class="modal-tab-btn active" onclick="switchTab(0)"><i class="fas fa-bullseye"></i> Mục Tiêu & Bối Cảnh</button>
+                <button class="modal-tab-btn" onclick="switchTab(1)"><i class="fas fa-laptop-code"></i> Không Gian Thực Hành Tương Tác</button>
+                <button class="modal-tab-btn" onclick="switchTab(2)"><i class="fas fa-brain"></i> Bài Học Rút Ra</button>
+            </div>
+
+            <div class="modal-body" id="modal-body-content">
+                
+                <!-- Tab 1: Objective -->
+                <div id="tab-objective" class="tab-content active">
+                    <p id="modal-objective-text" style="font-size: 16px; line-height: 1.8; text-align: justify;"></p>
+                </div>
+
+                <!-- Tab 2: Interactive Sandbox (Dynamic Content generated via JS) -->
+                <div id="tab-sandbox" class="tab-content">
+                    <div class="sandbox-panel" id="modal-sandbox-view">
+                        <!-- Custom Widgets Inject Here -->
+                    </div>
+                </div>
+
+                <!-- Tab 3: Lessons Learned -->
+                <div id="tab-lessons" class="tab-content">
+                    <p id="modal-lessons-text" style="font-size: 16px; line-height: 1.8; text-align: justify;"></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Database for Modal and Sandbox interactions -->
+    <script>
+        // High fidelity comprehensive database
+        const assignmentsDetail = {
+            1: {
+                num: "BÀI TẬP 1",
+                title: "Thao Tác Tệp Tin Và Thư Mục Chuyên Nghiệp",
+                objective: "Khi bắt đầu bước vào giảng đường đại học, tớ nhận ra mình phải tiếp xúc với hàng trăm tài liệu mỗi kỳ. Mục tiêu của bài tập này là giúp tớ làm chủ các thao tác quản lý dữ liệu trên máy tính, sắp xếp tệp tin khoa học để không bao giờ rơi vào cảnh 'lục tìm vô vọng'. Tớ đã thực hiện tuần tự và chính xác tất cả 12 bước thực hành hệ thống.",
+                lessons: "Bài tập giúp tớ hình thành tư duy hệ thống và thói quen cẩn thận khi lưu trữ dữ liệu. Việc quy hoạch hệ thống thư mục theo dạng sơ đồ cây khoa học là nền móng vô cùng quan trọng giúp tớ quản lý tài liệu cá nhân và làm việc nhóm hiệu quả ở các môn học sau.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:15px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        💡 Bấm vào từng bước để theo dõi giả lập hành trình 12 bước quản lý tệp của tớ:
+                    </div>
+                    <div class="explorer-steps">
+                        <button class="exp-btn active" onclick="runExplorerStep(1)">B1: Mở Explorer</button>
+                        <button class="exp-btn" onclick="runExplorerStep(2)">B2: Vào ổ đĩa</button>
+                        <button class="exp-btn" onclick="runExplorerStep(3)">B3: Tạo thư mục</button>
+                        <button class="exp-btn" onclick="runExplorerStep(4)">B4: Vào thư mục</button>
+                        <button class="exp-btn" onclick="runExplorerStep(5)">B5: Tạo File</button>
+                        <button class="exp-btn" onclick="runExplorerStep(6)">B6: Đổi tên File</button>
+                        <button class="exp-btn" onclick="runExplorerStep(7)">B7: Tạo thư mục con</button>
+                        <button class="exp-btn" onclick="runExplorerStep(8)">B8: Copy File</button>
+                        <button class="exp-btn" onclick="runExplorerStep(9)">B9: Di chuyển File</button>
+                        <button class="exp-btn" onclick="runExplorerStep(10)">B10: Xóa File gốc</button>
+                        <button class="exp-btn" onclick="runExplorerStep(11)">B11: Xóa vĩnh viễn</button>
+                        <button class="exp-btn" onclick="runExplorerStep(12)">B12: Khôi phục</button>
+                    </div>
+                    <div class="explorer-frame">
+                        <div class="exp-header">
+                            <div><i class="fas fa-chevron-left"></i> <i class="fas fa-chevron-right"></i> <span id="exp-path" style="margin-left:10px; font-weight:bold;">This PC</span></div>
+                            <div><i class="fas fa-minus"></i> <i class="far fa-window-maximize"></i> <i class="fas fa-times"></i></div>
+                        </div>
+                        <div class="exp-content">
+                            <div class="exp-sidebar">
+                                <ul class="folder-tree">
+                                    <li><i class="fas fa-desktop"></i> Desktop</li>
+                                    <li><i class="fas fa-file-alt"></i> Documents</li>
+                                    <li><i class="fas fa-hdd"></i> Windows (C:)</li>
+                                    <li><i class="fas fa-hdd" style="color:var(--primary-pink)"></i> New Volume (D:)</li>
+                                    <li><i class="fas fa-trash-alt" id="bin-icon"></i> Recycle Bin</li>
+                                </ul>
+                            </div>
+                            <div class="exp-main" id="exp-view-area">
+                                <!-- Explorer contents dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                `,
+                initSandbox: () => { runExplorerStep(1); }
+            },
+            2: {
+                num: "BÀI TẬP 2",
+                title: "Bộ Kính Lúp Vạn Năng (Tìm Kiếm Học Thuật)",
+                objective: "Để phục vụ viết các bài luận chuyên ngành có chiều sâu, tớ đã tìm kiếm các nghiên cứu học thuật uy tín về chủ đề 'động lực học tiếng Anh' (motivation in English learning). Mục tiêu của bài tập là ứng dụng toán tử tìm kiếm nâng cao trên Google Scholar để chọn lọc và chấm điểm độ tin cậy của 10 tài liệu khoa học theo chuẩn Harvard.",
+                lessons: "Tớ học được cách thẩm định một nguồn thông tin dựa trên danh tiếng nhà xuất bản, chỉ số trích dẫn và phương pháp nghiên cứu khoa học. Kỹ năng này giúp tớ luôn tiếp cận được những tri thức chuẩn xác, nâng tầm tư duy nghiên cứu độc lập.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:15px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        📚 Cơ sở dữ liệu 10 bài báo học thuật chuẩn Harvard đã được đánh giá uy tín:
+                    </div>
+                    <div class="db-controls">
+                        <input type="text" id="paper-search-input" class="db-search" placeholder="Nhập từ khóa tìm kiếm bài báo... (Ví dụ: Motivation, Movies, AI...)" oninput="filterPapers()">
+                    </div>
+                    <div id="papers-list-area" style="max-height: 320px; overflow-y: auto; padding-right:5px;">
+                        <!-- Filtered Papers list -->
+                    </div>
+                `,
+                initSandbox: () => { displayPapers(); }
+            },
+            3: {
+                num: "BÀI TẬP 3",
+                title: "Nghệ Thuật Viết Prompt Hiệu Quả",
+                objective: "Mục tiêu bài thực hành là khám phá nghệ thuật Prompt Engineering nhằm khắc phục nhược điểm AI đưa ra câu trả lời hời hợt. Tớ đã thiết lập thử nghiệm so sánh 3 cấp độ Prompt (Cơ bản, Cải tiến, Nâng cao) trên ChatGPT đối với 3 tác vụ học thuật cốt lõi.",
+                lessons: "AI không hề hời hợt, chỉ là do chúng ta chưa đặt câu hỏi đúng cách. Việc ứng dụng kỹ thuật Role Prompting, Step-by-step Prompting giúp kiểm soát cấu trúc và phong cách phản hồi của AI trở nên vô cùng logic, học thuật.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:10px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        🤖 Hãy chọn tác vụ và so sánh các cấp độ Prompt để xem AI phản hồi khác biệt thế nào:
+                    </div>
+                    <div class="db-controls" style="margin-bottom: 10px;">
+                        <button class="exp-btn active" id="task-btn-1" onclick="switchPromptTask(1)">Tác vụ 1: Triết Học</button>
+                        <button class="exp-btn" id="task-btn-2" onclick="switchPromptTask(2)">Tác vụ 2: Blockchain</button>
+                        <button class="exp-btn" id="task-btn-3" onclick="switchPromptTask(3)">Tác vụ 3: Phép biện chứng</button>
+                    </div>
+                    <div class="prompt-tabs">
+                        <button class="prompt-tab active" id="p-lvl-1" onclick="switchPromptLevel(1)">Prompt Cơ Bản</button>
+                        <button class="prompt-tab" id="p-lvl-2" onclick="switchPromptLevel(2)">Prompt Cải Tiến</button>
+                        <button class="prompt-tab" id="p-lvl-3" onclick="switchPromptLevel(3)">Prompt Nâng Cao</button>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-bubble user">
+                            <strong>Prompt của Thư:</strong><br>
+                            <span id="prompt-display-area"></span>
+                        </div>
+                        <div class="chat-bubble ai" style="max-height:220px; overflow-y:auto;">
+                            <strong>ChatGPT Phản Hồi:</strong><br>
+                            <span id="output-display-area"></span>
+                        </div>
+                        <div style="background:#f9f9f9; padding: 10px 15px; border-top: 1px solid #eee; font-size:13px; color:#555;">
+                            <strong>💡 Đánh giá hiệu quả:</strong> <span id="eval-display-area"></span>
+                        </div>
+                    </div>
+                `,
+                initSandbox: () => { switchPromptTask(1); }
+            },
+            4: {
+                num: "BÀI TẬP 4",
+                title: "Dự Án Hợp Tác Nhóm Trực Tuyến",
+                objective: "Để thực hiện nghiên cứu nhóm đạt năng suất cao nhất, tớ và các thành viên đã cùng thiết lập một không gian làm việc trực tuyến đồng bộ. Mục tiêu của tớ là quản lý tiến độ, tổ chức lưu trữ khoa học bằng Trello, Google Docs, Drive và Discord.",
+                lessons: "Sử dụng các công cụ cộng tác giúp mọi công việc đều diễn ra minh bạch, rõ ràng theo thời gian thực. Tớ học được tầm quan trọng của việc xây dựng quy tắc đặt tên tệp thống nhất và sự phân quyền chặt chẽ để tối ưu hiệu quả phối hợp.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:12px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        💻 Không gian làm việc nhóm trực tuyến (Chọn công cụ để tương tác xem chi tiết):
+                    </div>
+                    <div class="prompt-tabs">
+                        <button class="prompt-tab active" id="col-tab-1" onclick="switchCollabTool(1)">Trello Kanban Board</button>
+                        <button class="prompt-tab" id="col-tab-2" onclick="switchCollabTool(2)">Google Docs Mockup</button>
+                        <button class="prompt-tab" id="col-tab-3" onclick="switchCollabTool(3)">Google Drive Folder Tree</button>
+                    </div>
+                    <div id="collab-tool-area" style="min-height:260px;">
+                        <!-- Dynamic content for tool visualization -->
+                    </div>
+                `,
+                initSandbox: () => { switchCollabTool(1); }
+            },
+            5: {
+                num: "BÀI TẬP 5",
+                title: "Sáng Tạo Nội Dung Cùng AI Tạo Sinh",
+                objective: "Ứng dụng các mô hình ngôn ngữ lớn và mô hình chuyển văn bản thành hình ảnh để thiết kế Infographic chủ đề 'Lợi ích và rủi ro của AI'. Mục tiêu của bài tập là tận dụng tối đa thế mạnh của ChatGPT, DALL-E, và Canva AI, đồng thời khẳng định vai trò quyết định của tư duy con người.",
+                lessons: "AI đóng vai trò khơi gợi ý tưởng và hỗ trợ tạo chất liệu thiết kế ban đầu nhanh chóng. Tuy nhiên, sự đóng góp của con người ở khâu chỉnh sửa, chọn lọc dữ liệu và bố cục lại quyết định đến chất lượng tinh hoa của sản phẩm.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:10px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        🎨 Studio mô phỏng tiến trình Người và AI cùng phối hợp tạo Infographic:
+                    </div>
+                    <div class="prompt-tabs">
+                        <button class="prompt-tab active" id="gen-step-1" onclick="switchGenStep(1)">B1: ChatGPT Soạn Thảo</button>
+                        <button class="prompt-tab" id="gen-step-2" onclick="switchGenStep(2)">B2: ChatGPT Tinh Lọc</button>
+                        <button class="prompt-tab" id="gen-step-3" onclick="switchGenStep(3)">B3: DALL-E Tạo Ảnh</button>
+                        <button class="prompt-tab" id="gen-step-4" onclick="switchGenStep(4)">B4: Canva Hoàn Thiện</button>
+                    </div>
+                    <div id="gen-view-area" style="min-height: 250px;">
+                        <!-- Infographic Creation Pipeline Details -->
+                    </div>
+                `,
+                initSandbox: () => { switchGenStep(1); }
+            },
+            6: {
+                num: "BÀI TẬP 6",
+                title: "Sử Dụng AI Có Trách Nhiệm",
+                objective: "Sự phát triển của AI đem lại nhiều cơ hội nhưng cũng đi kèm rủi ro vi phạm liêm chính học thuật. Mục tiêu của nghiên cứu này là đối chiếu chính sách AI học thuật giữa ULIS/VNU với các trường đại học hàng đầu thế giới (Harvard, Oxford), từ đó tự xây dựng quy chế sử dụng AI văn minh của riêng tớ.",
+                lessons: "Giữ vững sự trung thực học thuật giúp bảo vệ thực lực của chính mình. Tớ hiểu rằng chúng ta hoàn toàn được phép dùng AI để tham khảo ý tưởng, lập dàn ý nhưng tuyệt đối không nộp nguyên văn bài làm của AI.",
+                sandboxHTML: `
+                    <div style="font-size:14.5px; margin-bottom:12px; color:var(--pastel-pink-dark); font-weight:bold;">
+                        ⚖️ Bảng đối chiếu chính sách & bộ quy chế đạo đức cá nhân:
+                    </div>
+                    <div class="prompt-tabs">
+                        <button class="prompt-tab active" id="policy-tab-1" onclick="switchPolicyView(1)">Chính sách Đại Học</button>
+                        <button class="prompt-tab" id="policy-tab-2" onclick="switchPolicyView(2)">Bộ 7 Nguyên Tắc Đạo Đức</button>
+                        <button class="prompt-tab" id="policy-tab-3" onclick="switchPolicyView(3)">Liên Hệ Đạo Đức Số</button>
+                    </div>
+                    <div id="policy-view-area" style="min-height: 250px;">
+                        <!-- Dynamic policy info -->
+                    </div>
+                `,
+                initSandbox: () => { switchPolicyView(1); }
+            }
+        };
+
+        // Modal functionality
+        const modal = document.getElementById('project-modal');
+        const modalProjectNum = document.getElementById('modal-project-num');
+        const modalProjectTitle = document.getElementById('modal-project-title');
+        const modalObjectiveText = document.getElementById('modal-objective-text');
+        const modalLessonsText = document.getElementById('modal-lessons-text');
+        const modalSandboxView = document.getElementById('modal-sandbox-view');
+
+        let currentActiveProject = null;
+        let activeTabIdx = 0;
+
+        function openModal(id) {
+            const data = assignmentsDetail[id];
+            if (!data) return;
+
+            currentActiveProject = id;
+            modalProjectNum.innerText = data.num;
+            modalProjectTitle.innerText = data.title;
+            modalObjectiveText.innerText = data.objective;
+            modalLessonsText.innerText = data.lessons;
+            modalSandboxView.innerHTML = data.sandboxHTML;
+
+            // Trigger initialization of specific sandbox widgets
+            if(data.initSandbox) {
+                data.initSandbox();
+            }
+
+            switchTab(0); // Open default context tab first
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event === null || event.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function switchTab(idx) {
+            activeTabIdx = idx;
+            const tabBtns = document.querySelectorAll('.modal-tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach((btn, i) => {
+                if (i === idx) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            contents.forEach((content, i) => {
+                if (i === idx) content.classList.add('active');
+                else content.classList.remove('active');
+            });
+        }
+
+        // Close on ESC key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 1: Explorer Steps Simulation)
+        // -------------------------------------------------------------
+        const explorerStepsData = {
+            1: { path: "This PC", view: '<div style="color:#555;"><i class="fas fa-desktop"></i> Desktop (Thư mục trống)<br><i class="fas fa-file-alt"></i> Documents (Thư mục trống)</div>' },
+            2: { path: "New Volume (D:)", view: '<div style="color:#e67e22;"><i class="fas fa-folder"></i> Presentation<br><i class="fas fa-folder"></i> Setup</div>' },
+            3: { path: "New Volume (D:)", view: '<div style="color:#e67e22; animation: gentle-bounce 1s;"><i class="fas fa-folder" style="color:var(--primary-pink)"></i> ThucHanh_NguyenMinhThu (Vừa tạo xong! ✨)<br><i class="fas fa-folder"></i> Presentation<br><i class="fas fa-folder"></i> Setup</div>' },
+            4: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#888; font-style:italic;"><i class="far fa-folder-open"></i> Thư mục này trống rỗng</div>' },
+            5: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#2c3e50;"><i class="far fa-file-alt file-icon"></i> GhiChu.txt (0 KB)</div>' },
+            6: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#2c3e50; font-weight:bold;"><i class="far fa-file-alt file-icon" style="color:#e74c3c !important"></i> GhiChuQuanTrong.txt (Đã rename! 🏷️)</div>' },
+            7: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#2c3e50;"><i class="fas fa-folder" style="color:#f1c40f"></i> TaiLieu (Thư mục con)<br><i class="far fa-file-alt file-icon"></i> GhiChuQuanTrong.txt</div>' },
+            8: { path: "D: > ThucHanh_NguyenMinhThu > TaiLieu", view: '<div style="color:#2c3e50;"><i class="far fa-file-alt file-icon"></i> GhiChuQuanTrong.txt (Bản copy đã dán ở đây)</div>' },
+            9: { path: "D: > ThucHanh_NguyenMinhThu > TaiLieu", view: '<div style="color:#2c3e50;"><i class="far fa-file-alt file-icon"></i> GhiChuQuanTrong.txt<br><i class="far fa-file-alt file-icon" style="color:#27ae60 !important"></i> DiChuyen.txt (Vừa di chuyển vào!)</div>' },
+            10: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#2c3e50;"><i class="fas fa-folder" style="color:#f1c40f"></i> TaiLieu<br><span style="text-decoration:line-through; color:#aaa;"><i class="far fa-file-alt"></i> GhiChuQuanTrong.txt (Đã xóa gốc)</span></div>' },
+            11: { path: "D: > ThucHanh_NguyenMinhThu > TaiLieu", view: '<div style="color:#2c3e50;"><i class="far fa-file-alt file-icon"></i> GhiChuQuanTrong.txt<br><span style="text-decoration:line-through; color:#aaa;"><i class="far fa-file-alt"></i> DiChuyen.txt (Đã Shift + Del bay màu vĩnh viễn)</span></div>' },
+            12: { path: "New Volume (D:) > ThucHanh_NguyenMinhThu", view: '<div style="color:#2c3e50; font-weight:bold;"><i class="fas fa-folder" style="color:#f1c40f"></i> TaiLieu<br><i class="far fa-file-alt file-icon" style="color:var(--primary-pink) !important"></i> GhiChuQuanTrong.txt (Đã khôi phục thành công từ Recycle Bin! 🎉)</div>' }
+        };
+
+        function runExplorerStep(step) {
+            // Update active button state
+            const btns = document.querySelectorAll('.exp-btn');
+            btns.forEach((btn, idx) => {
+                if (idx + 1 === step) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            // Update simulator display
+            const pathArea = document.getElementById('exp-path');
+            const viewArea = document.getElementById('exp-view-area');
+            const binIcon = document.getElementById('bin-icon');
+
+            if(pathArea && viewArea) {
+                pathArea.innerText = explorerStepsData[step].path;
+                viewArea.innerHTML = explorerStepsData[step].view;
+            }
+
+            // Recycle bin active state visualizer
+            if (binIcon) {
+                if (step >= 10 && step < 12) {
+                    binIcon.style.color = '#e74c3c';
+                } else {
+                    binIcon.style.color = '#7f8c8d';
+                }
+            }
+        }
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 2: 10 Papers Database)
+        // -------------------------------------------------------------
+        const papersData = [
+            { id: 1, title: "Effectiveness of Cooperative Learning in Enhancing Speaking Skills and Attitudes towards Learning English", author: "Al-Tamimi & Attamimi (2014)", type: "CSDL học thuật - Google Scholar", score: "4/5", comment: "Nghiên cứu có thực nghiệm rất rõ ràng, tuy nhiên tạp chí công bố chưa nằm trong nhóm phân hạng top cao quốc tế." },
+            { id: 2, title: "Learning English through Movies: Adult English Language Learners’ Perceptions", author: "Albiladi et al. (2018)", type: "CSDL học thuật - Google Scholar (Bài báo khoa học)", score: "5/5", comment: "Nghiên cứu cụ thể, phân tích sát nhu cầu thực tế, tính ứng dụng đời sống cao đối với người học ngoại ngữ." },
+            { id: 3, title: "Students’ motivation in learning English", author: "Purmama et al. (2019)", type: "CSDL học thuật - Google Scholar", score: "4/5", comment: "Tạp chí nghiên cứu liên quan trực tiếp đến đề tài, khảo sát rộng rãi tuy nhiên phân tích chiều sâu chỉ ở tầm khu vực." },
+            { id: 4, title: "Motivation for learning English at a university level", author: "Klimova (2011)", type: "CSDL học thuật - Google Scholar (Bài báo khoa học)", score: "5/5", comment: "Bài nghiên cứu thực nghiệm chặt chẽ, thu thập nhiều dữ liệu thống kê khách quan, phản ánh chính xác tâm lý học đại học." },
+            { id: 5, title: "Motivation in ELT", author: "McDonough (2007)", type: "Tạp chí khoa học (Bài báo khoa học nền tảng)", score: "5/5", comment: "Nguồn uy tín cực kỳ cao thuộc ELT Journal danh tiếng, mang tính chất nền tảng lý thuyết vững chắc về động lực học tập." },
+            { id: 6, title: "Teacher understanding and implementation of motivational strategies in ELT", author: "Waddington (2018)", type: "Tạp chí khoa học chuyên ngành", score: "4/5", comment: "Nội dung nghiên cứu rất sâu sắc về cách định hướng của giáo viên, chỉ số trích dẫn của bài chưa được hiển thị đầy đủ." },
+            { id: 7, title: "Open Education and Second Language Learning and Teaching", author: "Blyth & Thoms (2021)", type: "Sách chuyên khảo uy tín", score: "5/5", comment: "Sách học thuật uy tín thuộc hệ thống nghiên cứu ngôn ngữ, cung cấp hệ giá trị lý thuyết sâu sắc về các công cụ mở." },
+            { id: 8, title: "Researching Language Learning Motivation: A Concise Guide", author: "Al-Hoorie & Szabó (2022)", type: "Sách chuyên khảo thực tiễn", score: "5/5", comment: "Cập nhật dữ liệu rất mới, phân tích lý thuyết sâu sắc, hướng dẫn cô đọng cực kỳ đáng tin cậy." },
+            { id: 9, title: "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning", author: "Wei (2023)", type: "Nguồn mở Internet (Bài báo khoa học uy tín)", score: "5/5", comment: "Cực kỳ hợp thời, đăng tải trên tạp chí Frontiers in Psychology rất danh tiếng, cập nhật làn sóng AI mới nhất." },
+            { id: 10, title: "The psychological and cognitive factors causing college students’ demotivation to learn English in China", author: "Ren (2022)", type: "Nguồn mở Internet (Bài báo khoa học)", score: "5/5", comment: "Nghiên cứu có giá trị thực tế cao khi phân tích hiện tượng giảm động lực dưới tác động của các nhân tố tâm lý tiêu cực." }
+        ];
+
+        function displayPapers() {
+            const listArea = document.getElementById('papers-list-area');
+            if(!listArea) return;
+            listArea.innerHTML = '';
+
+            papersData.forEach(paper => {
+                const card = document.createElement('div');
+                card.className = 'article-card';
+                card.innerHTML = `
+                    <div class="article-header">
+                        <span class="article-title">${paper.id}. ${paper.author}</span>
+                        <span class="article-rating">Độ tin cậy: ${paper.score} ⭐</span>
+                    </div>
+                    <div style="font-size:14px; font-weight:700; margin-bottom:5px; color:#333;">"${paper.title}"</div>
+                    <div style="font-size:13px; color:#666; margin-bottom:5px;"><i class="fas fa-bookmark"></i> Loại: ${paper.type}</div>
+                    <div style="font-size:13px; color:#888; background:#faf5f6; padding:8px; border-radius:5px; border-left:3px solid var(--primary-pink);">
+                        <strong>Nhận xét:</strong> ${paper.comment}
+                    </div>
+                `;
+                listArea.appendChild(card);
+            });
+        }
+
+        function filterPapers() {
+            const input = document.getElementById('paper-search-input');
+            const listArea = document.getElementById('papers-list-area');
+            if(!input || !listArea) return;
+
+            const query = input.value.toLowerCase();
+            listArea.innerHTML = '';
+
+            const filtered = papersData.filter(paper => 
+                paper.title.toLowerCase().includes(query) || 
+                paper.author.toLowerCase().includes(query) || 
+                paper.comment.toLowerCase().includes(query)
+            );
+
+            if(filtered.length === 0) {
+                listArea.innerHTML = '<div style="padding:20px; text-align:center; color:#999;">Không tìm thấy bài viết nào phù hợp...</div>';
+                return;
+            }
+
+            filtered.forEach(paper => {
+                const card = document.createElement('div');
+                card.className = 'article-card';
+                card.innerHTML = `
+                    <div class="article-header">
+                        <span class="article-title">${paper.id}. ${paper.author}</span>
+                        <span class="article-rating">Độ tin cậy: ${paper.score} ⭐</span>
+                    </div>
+                    <div style="font-size:14px; font-weight:700; margin-bottom:5px; color:#333;">"${paper.title}"</div>
+                    <div style="font-size:13px; color:#666; margin-bottom:5px;"><i class="fas fa-bookmark"></i> Loại: ${paper.type}</div>
+                    <div style="font-size:13px; color:#888; background:#faf5f6; padding:8px; border-radius:5px; border-left:3px solid var(--primary-pink);">
+                        <strong>Nhận xét:</strong> ${paper.comment}
+                    </div>
+                `;
+                listArea.appendChild(card);
+            });
+        }
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 3: Prompt Engineering Sandbox)
+        // -------------------------------------------------------------
+        let selectedTaskIdx = 1;
+        let selectedLvlIdx = 1;
+
+        const promptsData = {
+            1: { // Triet hoc
+                1: {
+                    prompt: "Hãy tóm tắt nội dung 'Vấn đề cơ bản của triết học'",
+                    output: "Vấn đề cơ bản của triết học là mối quan hệ giữa vật chất và ý thức, giữa tư duy và tồn tại. Vấn đề này gồm hai mặt: bản thể luận và nhận thức luận. Về mặt bản thể luận, chủ nghĩa duy vật cho rằng vật chất có trước... Về mặt nhận thức luận, thuyết khả tri khẳng định con người có thể nhận thức được thế giới...",
+                    evaluation: "Tập trung giải thích nhanh gọn, nhưng bố cục dính liền, hời hợt, không chia cấu trúc rõ ràng cho sinh viên tiện học bài."
+                },
+                2: {
+                    prompt: "Hãy tóm tắt nội dung sau về 'Vấn đề cơ bản của triết học' trong khoảng 250-300 từ. Yêu cầu: Trình bày rõ hai mặt của vấn đề cơ bản của triết học - Nêu đặc điểm của chủ nghĩa duy vật và chủ nghĩa duy tâm - Phân biệt thuyết khả tri và thuyết bất khả tri - Trình bày theo từng mục rõ ràng - Dùng ngôn ngữ học thuật dễ hiểu.",
+                    output: "<b>Tóm tắt nội dung 'Vấn đề cơ bản của triết học'</b><br>1. Hai mặt của vấn đề cơ bản của triết học:<br>- Bản thể luận: Vật chất hay ý thức có trước?<br>- Nhận thức luận: Con người có khả năng nhận thức thế giới hay không?<br>2. Đặc điểm của chủ nghĩa duy vật & chủ nghĩa duy tâm...<br>3. Ý nghĩa...",
+                    evaluation: "Cải thiện rõ nét về bố cục trình bày, chia các tiểu mục giúp thông tin cực kỳ dễ nắm bắt hơn nhiều."
+                },
+                3: {
+                    prompt: "Bạn là trợ giảng môn Triết học Mác - Lênin đang hướng dẫn sinh viên ôn thi học phần Triết học. Hãy đọc nội dung sau và thực hiện các nhiệm vụ:<br>1. Xác định nội dung trung tâm của tài liệu.<br>2. Tóm tắt các nội dung chính theo từng phần...<br>3. So sánh ngắn gọn giữa: Chủ nghĩa duy vật và chủ nghĩa duy tâm...<br>4. Liệt kê các khái niệm quan trọng sinh viên cần ghi nhớ.<br>5. Viết phần 'Key Takeaways' hỗ trợ ôn thi nhanh...<br>Yêu cầu: Trình bày bằng heading và bullet points, Độ dài 250-300 từ.",
+                    output: "<b>[BẢN TIN ÔN TẬP TRIẾT HỌC]</b><br><b>Nội dung trung tâm:</b> Mối quan hệ biện chứng giữa tư duy & tồn tại.<br><b>So sánh ngắn gọn:</b><br>- <i>Duy vật:</i> Vật chất quyết định ý thức.<br>- <i>Duy tâm:</i> Ý thức quyết định vật chất.<br><b>Khái niệm quan trọng cần nhớ:</b> Vật chất, Ý thức, Bản thể luận, Thuyết khả tri...<br><b>Key Takeaways:</b> Việc giải quyết vấn đề cơ bản của triết học là cơ sở phân chia các trường phái triết học thế giới.",
+                    evaluation: "Kỹ thuật Role Prompting kết hợp Step-by-step xử lý cực tốt. Kết quả mang tính học thuật cao, có định hướng ôn thi chuyên sâu."
+                }
+            },
+            2: { // Blockchain
+                1: {
+                    prompt: "Giải thích Blockchain.",
+                    output: "Blockchain là một công nghệ lưu trữ và truyền tải dữ liệu dưới dạng các khối thông tin được liên kết với nhau bằng mã hóa và mở rộng theo thời gian. Mỗi khối chứa thông tin về thời gian khởi tạo và liên kết tới khối trước đó...",
+                    evaluation: "Quá nhiều thuật ngữ chuyên môn gây khó hiểu, không phù hợp đối tượng là người mới tiếp cận."
+                },
+                2: {
+                    prompt: "Hãy giải thích khái niệm Blockchain cho học sinh lớp 12. Yêu cầu: Dùng ngôn ngữ đơn giản, Có ví dụ thực tế, Giải thích trong khoảng 200 từ.",
+                    output: "Blockchain giống như một cuốn sổ cái kế toán được chia sẻ trực tuyến cho hàng triệu máy tính cùng giữ bản sao. Khi có giao dịch mới (như chuyển tiền), mọi máy tính đều kiểm tra và ghi chép đồng loạt. Không ai có thể tẩy xóa cuốn sổ đó một mình vì mọi người khác sẽ phát hiện ra ngay...",
+                    evaluation: "Liên tưởng ví dụ thực tế giúp đơn giản hóa khái niệm, đáp ứng đúng chuẩn yêu cầu độ tuổi."
+                },
+                3: {
+                    prompt: "Bạn là giáo viên công nghệ thông tin đang dạy học sinh trung học. Hãy giải thích Blockchain theo các bước:<br>1. Định nghĩa cơ bản<br>2. Cách hoạt động<br>3. Ví dụ thực tế<br>4. Ưu điểm và hạn chế<br>Mỗi phần đều đưa ra một ví dụ dễ hiểu, dùng ngôn ngữ đời thường.",
+                    output: "<b>LỚP HỌC BLOCKCHAIN 101</b><br><b>1. Định nghĩa:</b> Như một bản ghi chú Google Docs được chia sẻ cho cả nhóm cùng xem.<br><b>2. Hoạt động:</b> Tạo khối mới $\rightarrow$ Kiểm định $\rightarrow$ Khóa lại vĩnh viễn.<br><b>3. Ưu điểm:</b> Bảo mật cao, minh bạch tuyệt đối.<br><b>4. Hạn chế:</b> Xử lý giao dịch còn chậm, tốn điện năng.",
+                    evaluation: "Cấu trúc tiệm cận giáo án thực tế, các ví dụ sinh động giúp người học không bị ngợp bởi thuật ngữ."
+                }
+            },
+            3: { // Bien chung
+                1: {
+                    prompt: "Tạo câu hỏi ôn tập về phép biện chứng duy vật.",
+                    output: "1. Phép biện chứng duy vật là gì?<br>2. Đối tượng nghiên cứu là gì?<br>3. Nêu các nguyên lý cơ bản...<br>4. Quy luật lượng đổi chất đổi phát biểu thế nào?",
+                    evaluation: "Các câu hỏi quá đơn điệu, dễ bị trùng lặp, thiếu sự đa dạng phân bổ mức độ."
+                },
+                2: {
+                    prompt: "Hãy tạo 10 câu hỏi ôn tập về phép biện chứng duy vật. Yêu cầu: 5 câu trắc nghiệm - 5 câu tự luận ngắn - Có đáp án - Độ khó từ cơ bản đến nâng cao.",
+                    output: "<b>BỘ CÂU HỎI ÔN TẬP PHÉP BIỆN CHỨNG DỰ PHÒNG</b><br><b>Trắc nghiệm:</b><br>Câu 1: Nguyên lý về mối liên hệ phổ biến khẳng định điều gì? (A. Sự vật tách biệt; B. Các sự vật liên hệ; C... )<br><b>Tự luận:</b><br>Câu 6: Thế nào là mâu thuẫn biện chứng? Nêu ví dụ...",
+                    evaluation: "Đã có phân loại dạng câu hỏi trực quan, giúp người tự học ôn tập toàn diện hơn."
+                },
+                3: {
+                    prompt: "Bạn là giảng viên Triết học Mác - Lênin. Hãy tạo bộ câu hỏi ôn tập cho sinh viên chuẩn bị thi cuối kỳ. Yêu cầu:<br>1. Chia thành 3 mức độ rõ ràng: Nhận biết, Thông hiểu, Vận dụng.<br>2. Bao gồm các câu hỏi trắc nghiệm kiến thức và cả các câu hỏi tình huống thực tế áp dụng quy luật triết học.<br>3. Cung cấp đáp án và giải thích ngắn gọn.",
+                    output: "<b>[ĐỀ CƯƠNG ÔN TẬP CUỐI KỲ TRIẾT HỌC]</b><br><b>I. Nhận biết (Trắc nghiệm):</b> Các câu hỏi cơ bản về định nghĩa và nguyên lý.<br><b>II. Thông hiểu (Tình huống):</b> Đưa ra tình huống kinh doanh thực tế để học sinh chỉ ra Quy luật Lượng - Chất áp dụng.<br><b>III. Vận dụng (Phân tích):</b> Phân tích vì sao phải giữ vững quan điểm khách quan trong học tập và công tác...",
+                    evaluation: "Tuyệt vời! Bộ câu hỏi phân phối đúng chuẩn sư phạm chuyên nghiệp, kích thích sâu tư duy vận dụng của sinh viên."
+                }
+            }
+        };
+
+        function switchPromptTask(taskIdx) {
+            selectedTaskIdx = taskIdx;
+            // Highlight active task button
+            for(let i=1; i<=3; i++) {
+                const btn = document.getElementById(`task-btn-${i}`);
+                if (btn) {
+                    if (i === taskIdx) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            }
+            updatePromptDisplay();
+        }
+
+        function switchPromptLevel(lvlIdx) {
+            selectedLvlIdx = lvlIdx;
+            // Highlight active level button
+            for(let i=1; i<=3; i++) {
+                const btn = document.getElementById(`p-lvl-${i}`);
+                if (btn) {
+                    if (i === lvlIdx) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            }
+            updatePromptDisplay();
+        }
+
+        function updatePromptDisplay() {
+            const promptArea = document.getElementById('prompt-display-area');
+            const outputArea = document.getElementById('output-display-area');
+            const evalArea = document.getElementById('eval-display-area');
+
+            if (promptArea && outputArea && evalArea) {
+                const currentData = promptsData[selectedTaskIdx][selectedLvlIdx];
+                promptArea.innerHTML = currentData.prompt;
+                outputArea.innerHTML = currentData.output;
+                evalArea.innerHTML = currentData.evaluation;
+            }
+        }
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 4: Collaboration Tools)
+        // -------------------------------------------------------------
+        const collabToolsData = {
+            1: `
+                <div style="font-size:14px; margin-bottom:10px; font-weight:bold; color:var(--pastel-pink-dark);">📌 Bảng Trello Kanban nhóm tớ đã dùng:</div>
+                <div style="display:flex; gap:10px; overflow-x:auto;">
+                    <div style="flex:1; background:#f4f5f7; padding:10px; border-radius:10px; min-width:140px;">
+                        <h5 style="border-bottom:2px solid #ccc; padding-bottom:5px; margin-bottom:8px;">Cần làm</h5>
+                        <div style="background:#fff; padding:8px; border-radius:5px; margin-bottom:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">Lồng tiếng (Cả nhóm)</div>
+                    </div>
+                    <div style="flex:1; background:#f4f5f7; padding:10px; border-radius:10px; min-width:140px;">
+                        <h5 style="border-bottom:2px solid var(--primary-pink); padding-bottom:5px; margin-bottom:8px;">Đang làm</h5>
+                        <div style="background:#fff; padding:8px; border-radius:5px; margin-bottom:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">Làm slides (Thư)</div>
+                        <div style="background:#fff; padding:8px; border-radius:5px; margin-bottom:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">Dựng video (Vinh)</div>
+                    </div>
+                    <div style="flex:1; background:#f4f5f7; padding:10px; border-radius:10px; min-width:140px;">
+                        <h5 style="border-bottom:2px solid #27ae60; padding-bottom:5px; margin-bottom:8px;">Đã xong</h5>
+                        <div style="background:#fff; padding:8px; border-radius:5px; margin-bottom:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:line-through; color:#aaa;">Lên outline</div>
+                        <div style="background:#fff; padding:8px; border-radius:5px; margin-bottom:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:line-through; color:#aaa;">Viết script</div>
+                    </div>
+                </div>
+            `,
+            2: `
+                <div style="font-size:14px; margin-bottom:10px; font-weight:bold; color:var(--pastel-pink-dark);">📝 Soạn thảo đồng thời Google Docs & Ý kiến đóng góp:</div>
+                <div style="border:1.5px solid #ddd; border-radius:10px; padding:15px; background:#fff; font-family:serif;">
+                    <h4 style="text-align:center; margin-bottom:10px;">BÁO CÁO NHÓM CÔNG NGHỆ SỐ</h4>
+                    <p style="font-size:13px; line-height:1.6;">AI mang lại lợi ích to lớn giúp cá nhân hóa lộ trình tự học ngoại ngữ. <span style="background:#ffeaa7; padding:2px;">Cần bổ sung thêm ví dụ cụ thể về ứng dụng hỗ trợ luyện nói trực tuyến...</span></p>
+                    <div style="margin-top:15px; padding:10px; background:#f9f9f9; border-radius:8px; border-left:3px solid #f1c40f; font-size:12px; font-family:sans-serif;">
+                        <strong>💬 Comment từ Thư Nguyễn (23:31):</strong> "Làm slides chèn thêm ảnh minh họa ở phần này nha nhóm!"
+                    </div>
+                </div>
+            `,
+            3: `
+                <div style="font-size:14px; margin-bottom:10px; font-weight:bold; color:var(--pastel-pink-dark);">📂 Hệ thống thư mục lưu trữ khoa học trên Google Drive:</div>
+                <div style="background:#fcfcfc; border:1px solid #ddd; padding:15px; border-radius:10px; font-family:monospace;">
+                    <div>📂 Drive của tôi > Nhập môn Công nghệ số > <b>Dự án nhóm</b></div>
+                    <div style="margin-left:20px; margin-top:8px;">├── 📂 Tài liệu tham khảo (Nơi chứa 10 file pdf báo cáo học thuật)</div>
+                    <div style="margin-left:20px; margin-top:5px;">├── 📂 Nội dung (Bản thảo thô)</div>
+                    <div style="margin-left:20px; margin-top:5px;">├── 📂 Hình ảnh minh chứng (Các ảnh screenshot làm việc nhóm)</div>
+                    <div style="margin-left:20px; margin-top:5px; color:var(--primary-pink); font-weight:bold;">└── 📂 Bản hoàn thiện</div>
+                    <div style="margin-left:40px; margin-top:5px; color:#555;">├── 📄 Final_draft_260521_v1.pdf</div>
+                    <div style="margin-left:40px; margin-top:2px; color:#555;">└── 📄 Final_draft_260521_v2_edit.pdf</div>
+                </div>
+            `
+        };
+
+        function switchCollabTool(toolIdx) {
+            for(let i=1; i<=3; i++) {
+                const btn = document.getElementById(`col-tab-${i}`);
+                if (btn) {
+                    if (i === toolIdx) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            }
+            const viewArea = document.getElementById('collab-tool-area');
+            if (viewArea) {
+                viewArea.innerHTML = collabToolsData[toolIdx];
+            }
+        }
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 5: Generative AI Infographic)
+        // -------------------------------------------------------------
+        const genStepsData = {
+            1: `
+                <div style="font-size:14px; margin-bottom:8px; font-weight:bold; color:var(--pastel-pink-dark);">ChatGPT Prompt 1: Khởi tạo dữ liệu thô</div>
+                <div style="background:#f9f9f9; border-left:3px solid #888; padding:10px; font-size:13px; margin-bottom:10px;">
+                    <i>"Hãy nêu các lợi ích, rủi ro và khuyến nghị của AI trong học tập đại học."</i>
+                </div>
+                <div style="font-size:13px; color:#555; background:#edf7ed; padding:10px; border-radius:8px;">
+                    <strong>Kết quả AI:</strong> Tạo ra bài viết dài, khá đầy đủ phân tích về: Tự học cá nhân hóa, gian lận học thuật, thiếu tư duy độc lập... Tuy nhiên văn phong quá dài, chưa phù hợp làm Infographic.
+                </div>
+            `,
+            2: `
+                <div style="font-size:14px; margin-bottom:8px; font-weight:bold; color:var(--pastel-pink-dark);">ChatGPT Prompt 2: Tinh gọn nội dung Infographic</div>
+                <div style="background:#f9f9f9; border-left:3px solid var(--primary-pink); padding:10px; font-size:13px; margin-bottom:10px;">
+                    <i>"Rút gọn đoạn văn thành infographic 3 cột, mỗi ý tối đa 15 từ."</i>
+                </div>
+                <div style="font-size:13px; color:#555; background:#edf7ed; padding:10px; border-radius:8px;">
+                    <strong>Kết quả AI:</strong> Rút gọn thành các gạch đầu dòng siêu sắc nét: "Tìm kiếm thông tin nhanh", "Dễ phụ thuộc công nghệ", "Luôn kiểm tra và xác minh tin"... Nhóm tớ tinh chỉnh thêm câu khẩu hiệu: <i>"AI hỗ trợ tư duy, không thay thế tư duy."</i>
+                </div>
+            `,
+            3: `
+                <div style="font-size:14px; margin-bottom:8px; font-weight:bold; color:var(--pastel-pink-dark);">DALL-E Prompt: Sáng tạo tranh vẽ minh họa</div>
+                <div style="background:#f9f9f9; border-left:3px solid #2980b9; padding:10px; font-size:13px; margin-bottom:10px;">
+                    <i>"Create a university classroom where university students use Artificial Intelligence tools for studying."</i>
+                </div>
+                <div style="font-size:13px; color:#555; background:#eef7ff; padding:10px; border-radius:8px;">
+                    <strong>Kết quả:</strong> DALL-E vẽ ra khung cảnh lớp học rực rỡ với các mạng lưới thông tin ảo kết nối. Nhóm tớ đem cắt ghép thủ công trên Canva để loại bỏ các chi tiết thừa thãi.
+                </div>
+            `,
+            4: `
+                <div style="font-size:14px; margin-bottom:8px; font-weight:bold; color:var(--pastel-pink-dark);">Canva AI & Con người phối hợp hoàn thiện</div>
+                <div style="background:#f9f9f9; border-left:3px solid #8e44ad; padding:10px; font-size:13px; margin-bottom:10px;">
+                    <i>"Create a modern flat-design illustration showing university students using AI tools, blue and white color palette."</i>
+                </div>
+                <div style="font-size:13px; color:#555; background:#fbf2ff; padding:10px; border-radius:8px; margin-bottom:10px;">
+                    <strong>Sự kết hợp hoàn hảo:</strong> Canva đề xuất layout cơ bản $\rightarrow$ Con người trực tiếp đổi tông màu (xanh dương - trắng), chỉnh sửa cỡ chữ, cân bằng khoảng trắng và xuất bản infographic chuẩn A4.
+                </div>
+                <div style="display:flex; justify-content:space-around; background:var(--accent-cream); padding:10px; border-radius:8px; font-size:12.5px; font-weight:bold; color:var(--pastel-pink-dark);">
+                    <span>🤖 Đóng góp AI: ~45% (Gợi mở ý tưởng, phác họa sơ bộ)</span>
+                    <span>🙋‍♀️ Đóng góp Cá nhân: ~60% (Chọn lọc, Prompting, Thiết kế hoàn thiện)</span>
+                </div>
+            `
+        };
+
+        function switchGenStep(stepIdx) {
+            for(let i=1; i<=4; i++) {
+                const btn = document.getElementById(`gen-step-${i}`);
+                if (btn) {
+                    if (i === stepIdx) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            }
+            const viewArea = document.getElementById('gen-view-area');
+            if(viewArea) {
+                viewArea.innerHTML = genStepsData[stepIdx];
+            }
+        }
+
+        // -------------------------------------------------------------
+        // SANDBOX WIDGET LOGICS (TASK 6: Responsible AI policy)
+        // -------------------------------------------------------------
+        const policyData = {
+            1: `
+                <table style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:left; background:#fff;">
+                    <thead>
+                        <tr style="background:#f4f5f7; border-bottom:2px solid #ddd;">
+                            <th style="padding:10px;">Quy định học thuật</th>
+                            <th style="padding:10px;">ULIS / VNU</th>
+                            <th style="padding:10px;">Harvard</th>
+                            <th style="padding:10px;">Oxford</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:10px; font-weight:bold;">Sử dụng AI hỗ trợ học tập</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:10px; font-weight:bold;">Nộp nguyên bản bài làm AI</td>
+                            <td style="padding:10px; color:#e74c3c; font-weight:bold;">KHÔNG</td>
+                            <td style="padding:10px; color:#e74c3c; font-weight:bold;">KHÔNG</td>
+                            <td style="padding:10px; color:#e74c3c; font-weight:bold;">KHÔNG</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:10px; font-weight:bold;">Yêu cầu minh bạch dùng AI</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                            <td style="padding:10px; color:#27ae60; font-weight:bold;">CÓ</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-size:12px; color:#666; margin-top:10px; font-style:italic;">
+                    📌 Xu hướng chung: Không cấm đoán hoàn toàn mà định hướng sinh viên sử dụng công nghệ một cách có trách nhiệm tối đa.
+                </div>
+            `,
+            2: `
+                <div style="max-height:220px; overflow-y:auto; padding-right:5px; font-size:14px;">
+                    <ol style="padding-left:20px; line-height:1.7;">
+                        <li><b>Không thay thế tư duy:</b> Sử dụng AI làm công cụ trợ giúp ban đầu, tư duy cá nhân là cốt lõi.</li>
+                        <li><b>Xác minh tuyệt đối:</b> Luôn kiểm tra chéo các thông tin, số liệu do AI cung cấp.</li>
+                        <li><b>Cá nhân hóa nội dung:</b> Biên tập và chỉnh sửa văn phong theo cá tính bản thân trước khi nộp.</li>
+                        <li><b>Trích dẫn rõ ràng:</b> Minh bạch ghi chú nếu có sử dụng AI trong bài viết nghiên cứu học thuật.</li>
+                        <li><b>Tôn trọng bản quyền:</b> Không sao chép ý tưởng nguyên gốc từ các tác giả khác.</li>
+                        <li><b>Học vì bản chất:</b> Ưu tiên thấu hiểu kiến thức thay vì chỉ hoàn thành bài tập vô thức.</li>
+                        <li><b>Bảo mật dữ liệu:</b> Tuyệt đối không cung cấp các dữ liệu cá nhân nhạy cảm cho AI.</li>
+                    </ol>
+                </div>
+            `,
+            3: `
+                <div style="font-size:13.5px; line-height:1.6;">
+                    <div style="margin-bottom:8px;"><b>Ma trận áp dụng nguyên tắc giải quyết đạo đức số:</b></div>
+                    <ul style="list-style:none; padding-left:10px;">
+                        <li style="margin-bottom:5px;">⚠️ <b>Gian lận học thuật:</b> Áp dụng nguyên tắc vàng số <b>1, 3, 5</b> để tự viết bài.</li>
+                        <li style="margin-bottom:5px;">⚠️ <b>Quyền sở hữu trí tuệ:</b> Áp dụng nguyên tắc số <b>4</b> để trích dẫn chuẩn mực.</li>
+                        <li style="margin-bottom:5px;">⚠️ <b>Phụ thuộc hoàn toàn AI:</b> Áp dụng nguyên tắc số <b>1, 6</b> để chủ động học tập.</li>
+                        <li style="margin-bottom:5px;">⚠️ <b>Rò rỉ bảo mật dữ liệu:</b> Áp dụng nguyên tắc số <b>7</b> để bảo vệ thông tin.</li>
+                    </ul>
+                </div>
+            `
+        };
+
+        function switchPolicyView(policyIdx) {
+            for(let i=1; i<=3; i++) {
+                const btn = document.getElementById(`policy-tab-${i}`);
+                if (btn) {
+                    if (i === policyIdx) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            }
+            const viewArea = document.getElementById('policy-view-area');
+            if(viewArea) {
+                viewArea.innerHTML = policyData[policyIdx];
+            }
+        }
+
+        // Generate stars on background load
+        const starContainer = document.getElementById('star-container');
+        const starSymbols = ['✨', '⭐', '🌸', '💫'];
+
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'floating-star';
+            star.innerText = starSymbols[Math.floor(Math.random() * starSymbols.length)];
+            
+            const leftPos = Math.random() * 100;
+            const size = 12 + Math.random() * 16;
+            const duration = 5 + Math.random() * 5;
+            const delay = Math.random() * 3;
+
+            star.style.left = `${leftPos}vw`;
+            star.style.fontSize = `${size}px`;
+            star.style.animationDuration = `${duration}s`;
+            star.style.animationDelay = `${delay}s`;
+
+            starContainer.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        setInterval(createStar, 280);
+    </script>
+</body>
+</html>
